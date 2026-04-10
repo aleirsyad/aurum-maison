@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio — Aurum Maison</title>
+    <meta
+      name="description"
+      content="Koleksi karya makeup mewah, elegan, dan timeless dari Aurum Maison"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                50: "#fdfaf3",
+                100: "#fbf5e7",
+                200: "#f7e9c8",
+                300: "#f0d89f",
+                400: "#e6bf6e",
+                500: "#d4a017",
+                600: "#b88912",
+                700: "#986f0e",
+                800: "#7d5a0c",
+                900: "#694b0a",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              serif: ["Playfair Display", "Georgia", "serif"],
+            },
+            animation: {
+              "fade-in": "fadeIn 1.2s ease-out forwards",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Lightbox Carousel Styles */
+      #lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .lightbox-content {
+        max-height: 90vh;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+      }
+      .lightbox-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+        transform: translateX(100%);
+      }
+      .lightbox-slide.active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .lightbox-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border: 2px solid #d4a017;
+        border-radius: 12px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      .lightbox-caption {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 9999px;
+        font-size: 0.95rem;
+        max-width: 80%;
+        text-align: center;
+      }
+      .lightbox-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(212, 160, 23, 0.7);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 1.8rem;
+        z-index: 10;
+      }
+      .lightbox-arrow:hover {
+        background: #d4a017;
+        transform: translateY(-50%) scale(1.1);
+      }
+      #prev {
+        left: 20px;
+      }
+      #next {
+        right: 20px;
+      }
+      #close-lightbox {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.5rem;
+        z-index: 10;
+      }
+      #close-lightbox:hover {
+        background: #d4a017;
+      }
+      /* Hover effect portfolio */
+      .portfolio-item:hover img {
+        transform: scale(1.08);
+      }
+      .portfolio-item {
+        transition: all 0.4s ease;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-gray-50 text-gray-800 font-sans antialiased transition-all duration-300"
+  >
+    <!-- Navbar -->
+    <nav
+      class="fixed top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gold-200/30 shadow-sm"
+    >
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 md:h-20">
+          <a
+            href="index.html"
+            class="text-2xl sm:text-3xl md:text-4xl font-serif font-semibold tracking-wide text-gold-700"
+          >
+            Aurum Maison
+          </a>
+
+          <div
+            class="hidden md:flex items-center space-x-8 lg:space-x-10 text-base lg:text-lg font-medium"
+          >
+            <a
+              href="index.html#home"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Beranda</a
+            >
+            <div class="relative group">
+              <a
+                href="services.html"
+                class="text-gray-700 hover:text-gold-600 font-medium inline-flex items-center gap-1"
+              >
+                Layanan
+                <svg
+                  class="w-4 h-4 transition-transform group-hover:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <div
+                class="absolute left-0 top-full mt-2 w-48 rounded-xl bg-white shadow-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
+              >
+                <a
+                  href="services.html#bridal"
+                  class="block px-4 py-3 text-sm text-gray-700 hover:bg-gold-50 hover:text-gold-600 rounded-t-xl"
+                  >Bridal Makeup</a
+                >
+                <a
+                  href="services.html#party"
+                  class="block px-4 py-3 text-sm text-gray-700 hover:bg-gold-50 hover:text-gold-600"
+                  >Party & Event</a
+                >
+                <a
+                  href="services.html#atelier"
+                  class="block px-4 py-3 text-sm text-gray-700 hover:bg-gold-50 hover:text-gold-600 rounded-b-xl"
+                  >Atelier & Kelas</a
+                >
+              </div>
+            </div>
+            <a
+              href="portfolio.html"
+              class="text-gold-600 font-semibold transition-colors"
+              >Portofolio</a
+            >
+            <a
+              href="index.html#why-us"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Mengapa Kami</a
+            >
+            <a
+              href="index.html#testi"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Testimoni</a
+            >
+            <a
+              href="index.html#contact"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Hubungi</a
+            >
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden text-gold-700 focus:outline-none relative w-10 h-10 flex items-center justify-center transition-all duration-300"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            <div class="relative w-7 h-7">
+              <span
+                class="bar top absolute left-0 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out origin-top-left"
+              ></span>
+              <span
+                class="bar middle absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out"
+              ></span>
+              <span
+                class="bar bottom absolute left-0 bottom-0 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out origin-bottom-left"
+              ></span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-t border-gold-200/30"
+      >
+        <div class="px-8 py-4 space-y-4">
+          <a
+            href="index.html#home"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Beranda</a
+          >
+          <a
+            href="services.html"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Layanan</a
+          >
+          <a
+            href="portfolio.html"
+            class="block py-2 text-gold-600 font-semibold transition-colors"
+            >Portofolio</a
+          >
+          <a
+            href="index.html#why-us"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Mengapa Kami</a
+          >
+          <a
+            href="index.html#testi"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Testimoni</a
+          >
+          <a
+            href="index.html#contact"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Hubungi</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero kecil -->
+    <section
+      class="pt-32 pb-16 bg-gradient-to-br from-gold-50 via-white to-gold-50"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+        <h1
+          class="text-5xl md:text-7xl font-serif font-bold text-gray-900 animate-fade-in"
+        >
+          Portofolio Kami
+        </h1>
+        <p class="mt-6 text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto">
+          Koleksi momen-momen berharga yang telah kami hias dengan sentuhan
+          emas, detail, dan keeleganan timeless.
+        </p>
+        <div class="w-24 h-1 bg-gold-500 mx-auto mt-8 rounded-full"></div>
+      </div>
+    </section>
+
+    <!-- Filter Kategori (opsional, bisa dihapus kalau gak perlu) -->
+    <section
+      class="py-6 bg-white sticky top-[4rem] z-40 border-b border-gold-100 md:top-20"
+    >
+      <div class="max-w-7xl mx-auto px-6">
+        <div
+          id="filter-container"
+          class="flex flex-nowrap overflow-x-auto md:justify-center gap-4 pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] snap-x snap-mandatory"
+        >
+          <button
+            class="filter-btn flex-none snap-center px-6 py-3 bg-gold-600 text-white rounded-full text-sm font-medium active"
+            data-filter="all"
+          >
+            Semua
+          </button>
+          <button
+            class="filter-btn flex-none snap-center px-6 py-3 border border-gold-400 text-gold-700 rounded-full text-sm font-medium"
+            data-filter="bridal"
+          >
+            Bridal
+          </button>
+          <button
+            class="filter-btn flex-none snap-center px-6 py-3 border border-gold-400 text-gold-700 rounded-full text-sm font-medium"
+            data-filter="party"
+          >
+            Party & Event
+          </button>
+          <button
+            class="filter-btn flex-none snap-center px-6 py-3 border border-gold-400 text-gold-700 rounded-full text-sm font-medium"
+            data-filter="editorial"
+          >
+            Editorial
+          </button>
+          <button
+            class="filter-btn flex-none snap-center px-6 py-3 border border-gold-400 text-gold-700 rounded-full text-sm font-medium"
+            data-filter="workshop"
+          >
+            Atelier
+          </button>
+        </div>
+
+        <div class="flex justify-center gap-1.5 mt-1 md:hidden">
+          <div class="w-12 h-1 bg-gray-200 rounded-full overflow-hidden">
+            <div
+              id="scroll-indicator"
+              class="h-full bg-gold-500 w-1/3 transition-all duration-150 ease-out"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-16 md:py-24 bg-gold-50">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8"
+          id="portfolio-grid"
+        >
+          <!-- Portfolio Item Example -->
+          <a
+            href="#"
+            class="portfolio-item group cursor-pointer block"
+            data-src="./assets/porto1.jpeg"
+            data-caption="Golden Bridal Glow • Full glam luxurious • Wedding 2025"
+            data-category="bridal"
+          >
+            <div
+              class="aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-gold-200/50"
+            >
+              <img
+                src="./assets/porto1.jpeg"
+                alt="Bridal Gold Glam"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            </div>
+            <div class="mt-4 text-center">
+              <h3 class="text-lg font-serif text-gray-900">
+                Golden Bridal Glow
+              </h3>
+              <p class="text-sm text-gray-600">Full glam • Wedding 2025</p>
+            </div>
+          </a>
+
+          <a
+            href="#"
+            class="portfolio-item group cursor-pointer block"
+            data-src="./assets/porto2.jpeg"
+            data-caption="Elegant Night Glam • Gala & Event look • 2024"
+            data-category="party"
+          >
+            <div
+              class="aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-gold-200/50"
+            >
+              <img
+                src="./assets/porto2.jpeg"
+                alt="Party Look"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            </div>
+            <div class="mt-4 text-center">
+              <h3 class="text-lg font-serif text-gray-900">
+                Elegant Night Glam
+              </h3>
+              <p class="text-sm text-gray-600">Gala Night • 2024</p>
+            </div>
+          </a>
+
+          <a
+            href="#"
+            class="portfolio-item group cursor-pointer block"
+            data-src="./assets/porto3.jpeg"
+            data-caption="Soft Romantic Bride • Natural glow timeless • Pernikahan 2025"
+            data-category="bridal"
+          >
+            <div
+              class="aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-gold-200/50"
+            >
+              <img
+                src="./assets/porto3.jpeg"
+                alt="Soft Romantic Bride"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            </div>
+            <div class="mt-4 text-center">
+              <h3 class="text-lg font-serif text-gray-900">
+                Soft Romantic Bride
+              </h3>
+              <p class="text-sm text-gray-600">Natural Glow • 2025</p>
+            </div>
+          </a>
+
+          <!-- Tambahkan item lain di sini dengan format sama -->
+          <!-- Contoh: -->
+          <!-- 
+          <a href="#" class="portfolio-item group cursor-pointer block" 
+             data-src="./assets/porto4.jpeg" 
+             data-caption="Luxury Bridal Gold Set • Tema mewah • 2025"
+             data-category="bridal">
+            ... isi div img & caption ...
+          </a>
+          -->
+        </div>
+
+        <div class="text-center mt-16">
+          <a
+            href="https://instagram.com/aurummaison_"
+            target="_blank"
+            class="inline-flex items-center px-10 py-5 bg-gold-600 text-white rounded-full text-lg font-medium hover:bg-gold-700 transition shadow-lg"
+          >
+            Lihat Lebih Banyak di Instagram →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Carousel -->
+    <div id="lightbox">
+      <div class="lightbox-content" id="lightbox-content"></div>
+      <button id="close-lightbox">&times;</button>
+      <button id="prev" class="lightbox-arrow">&larr;</button>
+      <button id="next" class="lightbox-arrow">&rarr;</button>
+    </div>
+
+    <!-- CTA -->
+    <section
+      class="py-20 bg-gradient-to-br from-gold-800 to-gold-900 text-white text-center"
+    >
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-4xl md:text-5xl font-serif mb-6">
+          Momenmu Selanjutnya?
+        </h2>
+        <p class="text-xl mb-10 opacity-90">
+          Mari wujudkan look impianmu bersama Aurum Maison
+        </p>
+        <a
+          href="https://wa.me/6285903629847?text=Halo%20Aurum%20Maison%2C%20mau%20konsultasi%20makeup..."
+          target="_blank"
+          class="inline-flex px-10 py-5 bg-white text-gold-800 rounded-full text-xl font-medium hover:bg-gold-50 transition shadow-2xl"
+        >
+          Chat WhatsApp Sekarang
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-16">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <div class="text-4xl font-serif text-gold-500 mb-6">Aurum Maison</div>
+        <p class="mb-4 text-lg">MUA & Atelier Wedding • Tangerang • Jakarta</p>
+        <p class="text-sm opacity-70 mt-8">
+          © 2026 Aurum Maison. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle (sama seperti home)
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+        mobileMenu.classList.toggle("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", !isOpen);
+      });
+
+      // Lightbox Carousel Logic
+      const lightbox = document.getElementById("lightbox");
+      const content = document.getElementById("lightbox-content");
+      const closeBtn = document.getElementById("close-lightbox");
+      const prevBtn = document.getElementById("prev");
+      const nextBtn = document.getElementById("next");
+
+      let currentIndex = 0;
+      let slides = [];
+      let isDragging = false;
+      let startX = 0;
+
+      function openLightbox(clickedItem) {
+        // 1. Ambil SEMUA item yang sedang tidak di-hide (display bukan 'none')
+        const visibleItems = Array.from(
+          document.querySelectorAll(".portfolio-item"),
+        ).filter((item) => {
+          return window.getComputedStyle(item).display !== "none";
+        });
+
+        // 2. Map data-src dan caption hanya dari item yang kelihatan
+        slides = visibleItems.map((item) => ({
+          src: item.dataset.src,
+          caption: item.dataset.caption || "",
+        }));
+
+        // 3. Cari tahu posisi index item yang diklik di dalam daftar 'item yang kelihatan'
+        currentIndex = visibleItems.indexOf(clickedItem);
+
+        if (currentIndex === -1) currentIndex = 0; // fallback safety
+
+        renderSlides();
+        lightbox.style.display = "flex";
+        document.body.style.overflow = "hidden";
+      }
+
+      function renderSlides() {
+        content.innerHTML = "";
+        slides.forEach((slide, i) => {
+          const div = document.createElement("div");
+          div.className =
+            "lightbox-slide" + (i === currentIndex ? " active" : "");
+          div.innerHTML = `
+            <img src="${slide.src}" alt="Portfolio image">
+            ${slide.caption ? `<div class="lightbox-caption">${slide.caption}</div>` : ""}
+          `;
+          content.appendChild(div);
+        });
+      }
+
+      function showSlide(index) {
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        currentIndex = index;
+
+        document.querySelectorAll(".lightbox-slide").forEach((s, i) => {
+          s.classList.toggle("active", i === index);
+        });
+      }
+
+      function closeLightbox() {
+        lightbox.style.display = "none";
+        document.body.style.overflow = "";
+      }
+
+      // Attach click to portfolio items
+      // Ganti bagian ini:
+      document.querySelectorAll(".portfolio-item").forEach((item) => {
+        item.addEventListener("click", (e) => {
+          e.preventDefault();
+          // Kirim elemen item-nya langsung, bukan index statis
+          openLightbox(item);
+        });
+      });
+
+      closeBtn.addEventListener("click", closeLightbox);
+      prevBtn.addEventListener("click", () => showSlide(currentIndex - 1));
+      nextBtn.addEventListener("click", () => showSlide(currentIndex + 1));
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (lightbox.style.display !== "flex") return;
+        if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
+        if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      // Touch swipe support
+      content.addEventListener("touchstart", (e) => {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+      });
+      content.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        const currentX = e.touches[0].clientX;
+        const diff = startX - currentX;
+        if (Math.abs(diff) > 50) {
+          showSlide(currentIndex + (diff > 0 ? 1 : -1));
+          isDragging = false;
+        }
+      });
+      content.addEventListener("touchend", () => (isDragging = false));
+
+      // Click outside image to close
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Filter logic (tetap jalan, tapi carousel ambil semua item meski di-filter)
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const items = document.querySelectorAll(".portfolio-item");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove("active", "bg-gold-600", "text-white");
+            b.classList.add(
+              "border-gold-400",
+              "text-gold-700",
+              "hover:bg-gold-50",
+            );
+          });
+          btn.classList.add("active", "bg-gold-600", "text-white");
+          btn.classList.remove(
+            "border-gold-400",
+            "text-gold-700",
+            "hover:bg-gold-50",
+          );
+
+          const filter = btn.getAttribute("data-filter");
+
+          items.forEach((item) => {
+            if (
+              filter === "all" ||
+              item.getAttribute("data-category") === filter
+            ) {
+              item.style.display = "block";
+            } else {
+              item.style.display = "none";
+            }
+          });
+        });
+      });
+
+      const container = document.getElementById("filter-container");
+      const indicator = document.getElementById("scroll-indicator");
+
+      container.addEventListener("scroll", () => {
+        // Hitung persentase scroll
+        const scrollPercentage =
+          (container.scrollLeft /
+            (container.scrollWidth - container.clientWidth)) *
+          100;
+
+        // Gerakkan indikator (kita geser pake transform biar smooth)
+        // 0% sampai 66% (karena lebar indikator 33% atau 1/3)
+        const moveX = (scrollPercentage / 100) * 200;
+        indicator.style.transform = `translateX(${moveX}%)`;
+      });
+    </script>
+  </body>
+</html>

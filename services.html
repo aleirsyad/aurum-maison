@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layanan — Aurum Maison</title>
+    <meta
+      name="description"
+      content="Detail layanan Aurum Maison: Bridal Makeup, Party & Event Makeup, Atelier & Kelas Makeup personal."
+    />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                50: "#fdfaf3",
+                100: "#fbf5e7",
+                200: "#f7e9c8",
+                300: "#f0d89f",
+                400: "#e6bf6e",
+                500: "#d4a017",
+                600: "#b88912",
+                700: "#986f0e",
+                800: "#7d5a0c",
+                900: "#694b0a",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              serif: ["Playfair Display", "Georgia", "serif"],
+            },
+            animation: {
+              "fade-in": "fadeIn 1.2s ease-out forwards",
+              shine: "shine 5s linear infinite",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              shine: {
+                "0%": { backgroundPosition: "-200% 0" },
+                "100%": { backgroundPosition: "200% 0" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .gold-gradient {
+        background: linear-gradient(
+          135deg,
+          #d4a017 0%,
+          #e6bf6e 50%,
+          #d4a017 100%
+        );
+      }
+      .gold-shine {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.25),
+          transparent
+        );
+        background-size: 200% 100%;
+        animation: shine 6s linear infinite;
+      }
+      /* Hamburger to X animation */
+      .bar {
+        transition: all 0.35s cubic-bezier(0.65, 0.05, 0.36, 1);
+      }
+      button[aria-expanded="true"] .top {
+        transform: rotate(45deg) translate(2px, 2px);
+      }
+      button[aria-expanded="true"] .middle {
+        opacity: 0;
+        transform: scale(0.1);
+      }
+      button[aria-expanded="true"] .bottom {
+        transform: rotate(-45deg) translate(3px, -3px);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 text-gray-800 font-sans antialiased transition-all duration-300"
+  >
+    <!-- Navbar (sama seperti index) -->
+    <nav
+      class="fixed top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gold-200/30 shadow-sm"
+    >
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 md:h-20">
+          <a
+            href="#detail"
+            class="text-2xl sm:text-3xl md:text-4xl font-serif font-semibold tracking-wide text-gold-700"
+          >
+            Aurum Maison
+          </a>
+
+          <div
+            class="hidden md:flex items-center space-x-8 lg:space-x-10 text-base lg:text-lg font-medium"
+          >
+            <a
+              href="index.html#home"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Beranda</a
+            >
+            <div class="relative group">
+              <a
+                href="#detail"
+                class="text-gold-600 font-semibold inline-flex items-center gap-1"
+              >
+                Layanan
+                <svg
+                  class="w-4 h-4 transition-transform group-hover:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <!-- Dropdown -->
+              <div
+                class="absolute left-0 top-full mt-2 w-48 rounded-xl bg-white shadow-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
+              >
+                <a
+                  href="#bridal"
+                  class="block px-4 py-3 text-sm text-gray-700 hover:bg-gold-50 hover:text-gold-600 rounded-t-xl"
+                >
+                  Bridal Makeup
+                </a>
+                <a
+                  href="#party"
+                  class="block px-4 py-3 text-sm text-gray-700 hover:bg-gold-50 hover:text-gold-600"
+                >
+                  Party & Event
+                </a>
+                <a
+                  href="#atelier"
+                  class="block px-4 py-3 text-sm text-gray-700 hover:bg-gold-50 hover:text-gold-600 rounded-b-xl"
+                >
+                  Atelier & Kelas
+                </a>
+              </div>
+            </div>
+
+            <a
+              href="index.html#portfolio"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Portofolio</a
+            >
+            <a
+              href="index.html#why-us"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Mengapa Kami</a
+            >
+            <a
+              href="index.html#testi"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Testimoni</a
+            >
+            <a
+              href="index.html#contact"
+              class="text-gray-700 hover:text-gold-600 font-medium transition-colors"
+              >Hubungi</a
+            >
+          </div>
+
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden text-gold-700 focus:outline-none relative w-10 h-10 flex items-center justify-center transition-all duration-300"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            <div class="relative w-7 h-7">
+              <span
+                class="bar top absolute left-0 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out origin-top-left"
+              ></span>
+              <span
+                class="bar middle absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out"
+              ></span>
+              <span
+                class="bar bottom absolute left-0 bottom-0 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out origin-bottom-left"
+              ></span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-t border-gold-200/30"
+      >
+        <div class="px-8 py-4 space-y-4">
+          <a
+            href="index.html#home"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Beranda</a
+          >
+          <a href="services.html" class="block py-2 text-gold-600 font-semibold"
+            >Layanan</a
+          >
+          <a
+            href="index.html#portfolio"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Portofolio</a
+          >
+          <a
+            href="index.html#why-us"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Mengapa Kami</a
+          >
+          <a
+            href="index.html#testi"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Testimoni</a
+          >
+          <a
+            href="index.html#contact"
+            class="block py-2 text-gray-700 hover:text-gold-600 font-medium transition-colors"
+            >Hubungi</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <section
+      class="pt-28 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-gold-50 via-white to-gold-50"
+      id="detail"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+        <h1
+          class="text-5xl sm:text-6xl md:text-7xl font-serif font-bold text-gray-900 animate-fade-in"
+        >
+          Layanan Kami
+        </h1>
+        <p
+          class="mt-6 text-xl md:text-2xl text-gold-700 font-light max-w-3xl mx-auto"
+        >
+          Setiap detail dirancang untuk menghadirkan versi terindah dari dirimu
+        </p>
+        <div class="w-20 h-1 bg-gold-500 mx-auto mt-8 rounded-full"></div>
+      </div>
+    </section>
+
+    <!-- Hero Section khusus Services -->
+    <section class="py-20 md:py-28 bg-white" id="bridal">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="order-2 md:order-1 animate-fade-in">
+            <h2
+              class="text-4xl md:text-5xl font-serif font-medium text-gray-900 mb-6"
+            >
+              Bridal Makeup
+            </h2>
+            <h2
+              class="text-2xl md:text-3xl text-gold-600 font-serif italic font-semibold mb-4"
+            >
+              Mulai dari 2 juta
+            </h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+              Hari pernikahan adalah momen paling berharga. Kami memahami betapa
+              pentingnya tampilan yang sempurna.
+            </p>
+            <div class="space-y-4 text-gray-700">
+              <p class="flex items-start">
+                <span class="text-gold-600 text-xl mr-3">✦</span> Natural soft
+                glow – garden / intimate wedding
+              </p>
+              <p class="flex items-start">
+                <span class="text-gold-600 text-xl mr-3">✦</span> Airbrush full
+                glam – ballroom / elegan klasik
+              </p>
+            </div>
+            <a
+              href="index.html#contact"
+              class="mt-10 inline-block px-10 py-5 bg-gold-600 text-white rounded-full text-lg font-medium hover:bg-gold-700 transition gold-shine"
+              >Booking Bridal Package →</a
+            >
+          </div>
+
+          <div class="order-1 md:order-2 animate-fade-in">
+            <div class="relative group carousel-container">
+              <div
+                class="custom-carousel relative rounded-3xl overflow-hidden shadow-2xl border border-gold-200 h-[500px] md:h-[650px] lg:h-[700px] flex flex-row snap-x snap-mandatory overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+              >
+                <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="1"
+                >
+                  <img
+                    src="./assets/porto6.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="2"
+                >
+                  <img
+                    src="./assets/porto2.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <!-- <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="3"
+                >
+                  <img
+                    src="./assets/porto3.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div> -->
+              </div>
+              <button
+                class="prev-btn hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-gold-700 rounded-full items-center justify-center shadow-lg hover:bg-gold-600 hover:text-white transition-all opacity-0 group-hover:opacity-100 z-20"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+              <button
+                class="next-btn hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-gold-700 rounded-full items-center justify-center shadow-lg hover:bg-gold-600 hover:text-white transition-all opacity-0 group-hover:opacity-100 z-20"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+              <div
+                class="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10 dots-wrapper"
+              >
+                <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300"
+                  data-dot="1"
+                ></div>
+                <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300"
+                  data-dot="2"
+                ></div>
+                <!-- <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all duration-300"
+                  data-dot="3"
+                ></div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28 bg-gold-50" id="party">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="animate-fade-in">
+            <div class="relative group carousel-container">
+              <div
+                class="custom-carousel relative rounded-3xl overflow-hidden shadow-2xl border border-gold-200 h-[500px] md:h-[650px] flex flex-row snap-x snap-mandatory overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+              >
+                <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="1"
+                >
+                  <img
+                    src="./assets/porto4.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="2"
+                >
+                  <img
+                    src="./assets/porto5.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="3"
+                >
+                  <img
+                    src="./assets/porto11.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="4"
+                >
+                  <img
+                    src="./assets/porto12.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <button
+                class="prev-btn hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-gold-700 rounded-full items-center justify-center shadow-lg hover:bg-gold-600 hover:text-white transition-all opacity-0 group-hover:opacity-100 z-20"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+              <button
+                class="next-btn hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-gold-700 rounded-full items-center justify-center shadow-lg hover:bg-gold-600 hover:text-white transition-all opacity-0 group-hover:opacity-100 z-20"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+              <div
+                class="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10 dots-wrapper"
+              >
+                <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all"
+                  data-dot="1"
+                ></div>
+                <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all"
+                  data-dot="2"
+                ></div>
+                <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all"
+                  data-dot="3"
+                ></div>
+                <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all"
+                  data-dot="4"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="animate-fade-in" style="animation-delay: 0.3s">
+            <h2
+              class="text-4xl md:text-5xl font-serif font-medium text-gray-900 mb-4"
+            >
+              Party & Event Makeup
+            </h2>
+            <h2
+              class="text-2xl md:text-3xl text-gold-600 font-serif italic font-semibold mb-4"
+            >
+              Mulai dari 500 ribu
+            </h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+              Look semi-dewy hingga glam shimmer untuk momen spesial Anda.
+            </p>
+            <a
+              href="index.html#contact"
+              class="mt-10 inline-block px-10 py-5 bg-gold-600 text-white rounded-full text-lg font-medium hover:bg-gold-700 transition gold-shine"
+              >Booking Event Makeup →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28 bg-white" id="atelier">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="order-2 md:order-1 animate-fade-in">
+            <h2
+              class="text-4xl md:text-5xl font-serif font-medium text-gray-900 mb-4"
+            >
+              Atelier & Kelas Makeup
+            </h2>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+              Private 1-on-1 coaching dengan teknik profesional.
+            </p>
+            <a
+              href="index.html#contact"
+              class="mt-10 inline-block px-10 py-5 bg-gold-600 text-white rounded-full text-lg font-medium hover:bg-gold-700 transition gold-shine"
+              >Info Kelas & Atelier →</a
+            >
+          </div>
+          <div class="order-1 md:order-2 animate-fade-in">
+            <div class="relative group carousel-container">
+              <div
+                class="custom-carousel relative rounded-3xl overflow-hidden shadow-2xl border border-gold-200 h-[500px] md:h-[650px] flex flex-row snap-x snap-mandatory overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+              >
+                <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="1"
+                >
+                  <img
+                    src="./assets/porto7.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div
+                  class="w-full h-full snap-center flex-shrink-0"
+                  data-slide="2"
+                >
+                  <img
+                    src="./assets/porto13.jpeg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <button
+                class="prev-btn hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-gold-700 rounded-full items-center justify-center shadow-lg hover:bg-gold-600 hover:text-white transition-all opacity-0 group-hover:opacity-100 z-20"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+              <button
+                class="next-btn hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 text-gold-700 rounded-full items-center justify-center shadow-lg hover:bg-gold-600 hover:text-white transition-all opacity-0 group-hover:opacity-100 z-20"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+              <div
+                class="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10 dots-wrapper"
+              >
+                <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all"
+                  data-dot="1"
+                ></div>
+                <div
+                  class="w-2 h-2 rounded-full bg-white/40 transition-all"
+                  data-dot="2"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Akhir -->
+    <section
+      class="py-24 md:py-32 bg-gradient-to-br from-gold-800 to-gold-900 text-white"
+    >
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <h2 class="text-4xl md:text-5xl font-serif mb-8">
+          Mau Tampil Sempurna di Momen Spesialmu?
+        </h2>
+        <p class="text-xl md:text-2xl mb-10 opacity-90">
+          Konsultasi gratis & penawaran terbaik menanti
+        </p>
+        <a
+          href="https://www.instagram.com/aurummaison_/"
+          target="_blank"
+          class="inline-flex items-center px-10 py-5 bg-white text-gold-800 rounded-full text-xl font-medium hover:bg-gold-50 transition shadow-2xl"
+        >
+          Hubungi Kami Sekarang →
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer sama seperti index -->
+    <footer class="bg-gray-900 text-gray-300 py-16">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <div class="text-4xl font-serif text-gold-500 mb-6">Aurum Maison</div>
+        <p class="mb-4 text-lg">MUA & Atelier Wedding • Tangerang • Jakarta</p>
+        <p class="text-sm opacity-70 mt-8">
+          © 2026 Aurum Maison. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle (sama seperti index)
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+        mobileMenu.classList.toggle("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", !isOpen ? "true" : "false");
+      });
+      document.addEventListener("click", (e) => {
+        if (
+          !mobileMenu.contains(e.target) &&
+          !mobileMenuBtn.contains(e.target)
+        ) {
+          mobileMenu.classList.add("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const containers = document.querySelectorAll(".carousel-container");
+
+        containers.forEach((container) => {
+          const carousel = container.querySelector(".custom-carousel");
+          const nextBtn = container.querySelector(".next-btn");
+          const prevBtn = container.querySelector(".prev-btn");
+          const dots = container.querySelectorAll("[data-dot]");
+          const slides = carousel.querySelectorAll("[data-slide]");
+
+          // Fungsi Klik Tombol
+          nextBtn.addEventListener("click", () => {
+            carousel.scrollBy({
+              left: carousel.offsetWidth,
+              behavior: "smooth",
+            });
+          });
+
+          prevBtn.addEventListener("click", () => {
+            carousel.scrollBy({
+              left: -carousel.offsetWidth,
+              behavior: "smooth",
+            });
+          });
+
+          // Observer untuk update dots saat scroll/swipe
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const slideNum = entry.target.dataset.slide;
+                  dots.forEach((dot) => {
+                    if (dot.dataset.dot === slideNum) {
+                      dot.classList.add("bg-gold-500", "w-6");
+                      dot.classList.remove("bg-white/40");
+                    } else {
+                      dot.classList.remove("bg-gold-500", "w-6");
+                      dot.classList.add("bg-white/40");
+                    }
+                  });
+                }
+              });
+            },
+            { root: carousel, threshold: 0.6 },
+          );
+
+          slides.forEach((slide) => observer.observe(slide));
+        });
+      });
+    </script>
+  </body>
+</html>
