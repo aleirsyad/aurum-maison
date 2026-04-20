@@ -4,21 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aurum Maison — MUA & Atelier</title>
-    <meta
-      name="description"
-      content="Aurum Maison – Makeup Artist & Atelier Wedding. Mewah, elegan, timeless."
-    />
+    <meta name="description" content="Aurum Maison – Makeup Artist & Atelier Wedding. Mewah, elegan, timeless. Tangerang & Jakarta." />
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- ===== TAILWIND CONFIG — ubah warna di sini kalau perlu ===== -->
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
               gold: {
-                50: "#fdfaf3",
+                50:  "#fdfaf3",
                 100: "#fbf5e7",
                 200: "#f7e9c8",
                 300: "#f0d89f",
@@ -31,21 +29,32 @@
               },
             },
             fontFamily: {
-              sans: ["Inter", "system-ui", "sans-serif"],
+              sans:  ["Cormorant Garamond", "Georgia", "serif"],
               serif: ["Playfair Display", "Georgia", "serif"],
+              body:  ["Inter", "system-ui", "sans-serif"],
             },
             animation: {
-              "fade-in": "fadeIn 1.2s ease-out forwards",
-              shine: "shine 5s linear infinite",
+              "fade-in":   "fadeIn 1.2s ease-out forwards",
+              "fade-up":   "fadeUp 0.8s ease-out forwards",
+              shine:       "shine 5s linear infinite",
+              "line-grow": "lineGrow 1s ease-out forwards",
             },
             keyframes: {
               fadeIn: {
-                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "0%":   { opacity: "0", transform: "translateY(24px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              fadeUp: {
+                "0%":   { opacity: "0", transform: "translateY(40px)" },
                 "100%": { opacity: "1", transform: "translateY(0)" },
               },
               shine: {
-                "0%": { backgroundPosition: "-200% 0" },
+                "0%":   { backgroundPosition: "-200% 0" },
                 "100%": { backgroundPosition: "200% 0" },
+              },
+              lineGrow: {
+                "0%":   { width: "0" },
+                "100%": { width: "4rem" },
               },
             },
           },
@@ -53,669 +62,962 @@
       };
     </script>
 
+    <!-- Google Fonts: Cormorant Garamond + Playfair Display + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+    <!-- Swiper CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
 
     <style>
+      /* ===== BASE ===== */
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: #fdfaf3;
+        color: #2d2415;
+      }
+
+      /* ===== GOLD GRADIENTS ===== */
       .gold-gradient {
-        background: linear-gradient(
-          135deg,
-          #d4a017 0%,
-          #e6bf6e 50%,
-          #d4a017 100%
-        );
+        background: linear-gradient(135deg, #d4a017 0%, #e6bf6e 50%, #b88912 100%);
+      }
+      .gold-gradient-text {
+        background: linear-gradient(135deg, #b88912 0%, #e6bf6e 45%, #986f0e 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
       }
       .gold-shine {
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.25),
-          transparent
-        );
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
         background-size: 200% 100%;
         animation: shine 6s linear infinite;
       }
-      /* Hamburger to X animation */
+
+      /* ===== DECORATIVE ORNAMENT ===== */
+      .ornament {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        letter-spacing: 0.18em;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        color: #b88912;
+      }
+      .ornament::before,
+      .ornament::after {
+        content: "";
+        display: block;
+        width: 2.5rem;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #b88912);
+      }
+      .ornament::after {
+        background: linear-gradient(90deg, #b88912, transparent);
+      }
+
+      /* ===== SECTION DIVIDER ===== */
+      .section-rule {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        margin: 1.5rem auto 0;
+      }
+      .section-rule span {
+        display: block;
+        height: 1px;
+        width: 3rem;
+        background: #d4a017;
+      }
+      .section-rule i {
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #d4a017;
+        font-style: normal;
+      }
+
+      /* ===== NAVBAR ===== */
+      nav.scrolled {
+        box-shadow: 0 2px 24px rgba(180,135,20,0.08);
+      }
+
+      /* ===== HAMBURGER → X ===== */
       .bar {
         transition: all 0.35s cubic-bezier(0.65, 0.05, 0.36, 1);
+        transform-origin: center;
       }
+      button[aria-expanded="true"] .top    { transform: rotate(45deg) translate(2px, 2px); }
+      button[aria-expanded="true"] .middle { opacity: 0; transform: scale(0.1); }
+      button[aria-expanded="true"] .bottom { transform: rotate(-45deg) translate(3px, -3px); }
 
-      button[aria-expanded="true"] .top {
-        transform: rotate(45deg) translate(2px, 2px);
+      /* ===== SERVICES CARD HOVER LINE ===== */
+      .service-card::after {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: 0; left: 0;
+        height: 2px;
+        width: 0;
+        background: linear-gradient(90deg, #d4a017, #e6bf6e);
+        border-radius: 0 0 1rem 1rem;
+        transition: width 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
       }
-
-      button[aria-expanded="true"] .middle {
-        opacity: 0;
-        transform: scale(0.1);
-      }
-
-      button[aria-expanded="true"] .bottom {
-        transform: rotate(-45deg) translate(3px, -3px);
-      }
-
-      /* Custom styling untuk tombol Swiper biar mirip services */
+      .service-card:hover::after { width: 100%; }
+    /* /* ===== PORTFOLIO SWIPER ===== */
       .portfolio-swiper .swiper-button-next,
       .portfolio-swiper .swiper-button-prev {
         opacity: 0;
-        transition: opacity 0.3s ease;
-        width: 2rem !important; /* 48px */
-        height: 2rem !important;
-        padding: 0.5rem;
-        background: rgba(255, 255, 255, 0.9);
+        transition: opacity 0.3s ease, background 0.25s;
+        /* Ukuran Lingkaran */
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        background: rgba(255, 255, 255, 0.92);
         border-radius: 9999px;
-        color: #b88912; /* gold-700 */
-        box-shadow:
-          0 4px 6px -1px rgba(0, 0, 0, 0.1),
-          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        color: #b88912;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        border: 1px solid #f0d89f;
+        
+        /* Paksa posisi di tengah */
+        margin-top: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .portfolio-swiper .swiper-button-next:after,
+      .portfolio-swiper .swiper-button-prev:after { 
+        /* KUNCI KECILNYA DI SINI */
+        font-size: 0.75rem !important; /* Ganti ke 10px atau 0.6rem jika mau lebih kecil lagi */
+        font-weight: 900;
+        
+        /* Reset default Swiper */
+        width: auto !important;
+        height: auto !important;
+        line-height: 1 !important;
+        display: block !important;
       }
 
       .portfolio-swiper .swiper-button-next:hover,
       .portfolio-swiper .swiper-button-prev:hover {
-        background: #d4a017; /* gold-500 */
+        background: #d4a017;
         color: white;
+        border-color: #d4a017;
       }
 
       .portfolio-swiper.group:hover .swiper-button-next,
-      .portfolio-swiper.group:hover .swiper-button-prev {
-        opacity: 1;
+      .portfolio-swiper.group:hover .swiper-button-prev { 
+        opacity: 1; 
       }
 
-      /* Hilangkan arrow default Swiper yang gede */
-      .portfolio-swiper .swiper-button-next:after,
-      .portfolio-swiper .swiper-button-prev:after {
-        font-size: 0.875rem !important; /* lebih kecil & clean */
-      }
-
-      .portfolio-swiper .swiper-pagination {
-        bottom: 1.5rem !important; /* jarak dari bawah */
+      /* ===== SWIPER PAGINATION ===== */
+      .portfolio-swiper .swiper-pagination { 
+        bottom: 1.5rem !important; 
       }
 
       .portfolio-swiper .swiper-pagination-bullet {
-        width: 0.5rem;
-        height: 0.5rem;
-        background: rgba(255, 255, 255, 0.4);
+        width: 0.45rem; 
+        height: 0.45rem;
+        background: rgba(255,255,255,0.45); 
         opacity: 1;
-        transition: all 0.3s ease;
+        transition: all 0.3s ease; 
         margin: 0 0.25rem !important;
       }
 
       .portfolio-swiper .swiper-pagination-bullet-active {
-        background: #d4a017; /* gold-500 */
-        width: 1.5rem; /* lebih panjang saat active, mirip services */
+        background: #d4a017; 
+        width: 1.75rem; 
         border-radius: 9999px;
       }
-    </style>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
-    />
+      /* ===== SLIDE CAPTION OVERLAY ===== */
+      .slide-caption {
+        position: absolute; bottom: 0; left: 0; right: 0;
+        padding: 1.5rem 1.25rem 1.25rem;
+        background: linear-gradient(to top, rgba(30,18,5,0.75) 0%, transparent 100%);
+        color: white;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.35s, transform 0.35s;
+      }
+      .swiper-slide:hover .slide-caption { opacity: 1; transform: translateY(0); }
+
+      /* ===== FLOATING WA BUTTON ===== */
+      .wa-float {
+        position: fixed; bottom: 2rem; right: 1.75rem; z-index: 999;
+        width: 3.25rem; height: 3.25rem;
+        background: #25d366;
+        border-radius: 9999px;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+        transition: transform 0.25s, box-shadow 0.25s;
+      }
+      .wa-float:hover { transform: scale(1.08) translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.55); }
+
+      /* ===== BOOKING MODAL ===== */
+      #booking-modal { transition: opacity 0.3s, visibility 0.3s; }
+      #booking-modal.open { opacity: 1; visibility: visible; pointer-events: all; }
+
+      /* ===== SCROLL REVEAL ===== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      /* ===== WHY US NUMBER ===== */
+      .why-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 4.5rem;
+        line-height: 1;
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #e6bf6e 0%, #b88912 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* ===== TESTIMONIAL STARS ===== */
+      .stars { color: #d4a017; letter-spacing: 0.1em; }
+
+      /* ===== HERO NOISE TEXTURE ===== */
+      .noise-overlay {
+        position: absolute; inset: 0; pointer-events: none; z-index: 1;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 128px;
+      }
+    </style>
   </head>
 
-  <body
-    class="bg-gray-50 text-gray-800 font-sans antialiased transition-all duration-300"
-  >
-    <!-- Navbar -->
-    <nav
-      class="fixed top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gold-200/30 shadow-sm"
-    >
-      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+  <body class="antialiased">
+
+    <!-- =================== NAVBAR =================== -->
+    <nav id="navbar" class="fixed top-0 z-50 w-full bg-white/96 backdrop-blur-md border-b border-gold-200/40 transition-shadow duration-300">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
         <div class="flex justify-between items-center h-16 md:h-20">
+
           <!-- Logo -->
-          <a
-            href="#home"
-            class="text-2xl sm:text-3xl md:text-4xl font-serif font-semibold tracking-wide text-gold-700"
-          >
-            Aurum Maison
+          <a href="#home" class="flex flex-col leading-none group">
+            <span class="text-2xl sm:text-3xl md:text-[2rem] font-serif font-semibold tracking-wide text-gold-700 transition-colors group-hover:text-gold-500" style="font-family:'Cormorant Garamond',serif">
+              Aurum Maison
+            </span>
+            <!-- Tagline kecil di bawah logo (desktop only) -->
+            <!-- <span class="hidden md:block text-[0.55rem] tracking-[0.22em] text-gold-500 font-body uppercase mt-0.5">Flawless · Elegant · Timeless</span> -->
           </a>
 
           <!-- Desktop Menu -->
-          <div
-            class="hidden md:flex items-center space-x-8 lg:space-x-10 text-base lg:text-lg font-medium"
-          >
-            <a
-              href="#home"
-              class="text-gray-700 font-serif text-base lg:text-lg hover:text-gold-600 font-medium transition-colors"
-              >Beranda</a
-            >
-            <div class="relative group">
-              <a
-                href="#services"
-                class="text-gray-70 font-serif text-lg hover:text-gold-600 font-medium inline-flex items-center gap-1"
-              >
-                Layanan
-                <svg
-                  class="w-4 h-4 transition-transform group-hover:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M19 9l-7 7-7-7" />
-                </svg>
-              </a>
+          <div class="hidden md:flex items-center gap-8 lg:gap-10">
+            <a href="#home"      class="nav-link font-body text-sm tracking-wide text-gray-600 hover:text-gold-700 transition-colors uppercase">Beranda</a>
 
-              <!-- Dropdown -->
-              <div
-                class="absolute left-0 top-full mt-2 w-48 rounded-xl bg-white shadow-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
-              >
-                <a
-                  href="services.html#bridal"
-                  class="block px-4 py-3 text-sm font-serif text-lg text-gray-700 hover:bg-gold-50 hover:text-gold-600 rounded-t-xl"
-                >
-                  Bridal Makeup
-                </a>
-                <a
-                  href="services.html#party"
-                  class="block px-4 py-3 text-sm font-serif text-lg text-gray-700 hover:bg-gold-50 hover:text-gold-600"
-                >
-                  Party & Event
-                </a>
-                <a
-                  href="services.html#atelier"
-                  class="block px-4 py-3 text-sm font-serif text-lg text-gray-700 hover:bg-gold-50 hover:text-gold-600 rounded-b-xl"
-                >
-                  Atelier & Kelas
-                </a>
+            <!-- Layanan dropdown -->
+            <div class="relative group">
+              <a href="#services" class="nav-link font-body text-sm tracking-wide text-gray-600 hover:text-gold-700 transition-colors uppercase inline-flex items-center gap-1">
+                Layanan
+                <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <div class="absolute left-0 top-full mt-3 w-52 rounded-2xl bg-white shadow-xl border border-gold-100/60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden">
+                <a href="services.html#bridal"  class="flex items-center gap-3 px-5 py-3.5 text-sm font-body text-gray-700 hover:bg-gold-50 hover:text-gold-700 transition-colors border-b border-gold-50"><span class="text-gold-400">✦</span> Bridal Makeup</a>
+                <a href="services.html#party"   class="flex items-center gap-3 px-5 py-3.5 text-sm font-body text-gray-700 hover:bg-gold-50 hover:text-gold-700 transition-colors border-b border-gold-50"><span class="text-gold-400">✦</span> Party & Event</a>
+                <a href="services.html#atelier" class="flex items-center gap-3 px-5 py-3.5 text-sm font-body text-gray-700 hover:bg-gold-50 hover:text-gold-700 transition-colors"><span class="text-gold-400">✦</span> Atelier & Kelas</a>
               </div>
             </div>
 
-            <a
-              href="#portfolio"
-              class="text-gray-700 hover:text-gold-600 font-serif text-lg font-medium transition-colors"
-              >Portofolio</a
-            >
-            <a
-              href="#why-us"
-              class="text-gray-700 hover:text-gold-600 font-serif text-lg font-medium transition-colors"
-              >Mengapa Kami</a
-            >
-            <a
-              href="#testi"
-              class="text-gray-700 hover:text-gold-600 font-serif text-lg font-medium transition-colors"
-              >Testimoni</a
-            >
-            <a
-              href="#contact"
-              class="text-gray-700 hover:text-gold-600 font-serif text-lg font-medium transition-colors"
-              >Hubungi</a
-            >
+            <a href="#portfolio" class="nav-link font-body text-sm tracking-wide text-gray-600 hover:text-gold-700 transition-colors uppercase">Portofolio</a>
+            <a href="#why-us"    class="nav-link font-body text-sm tracking-wide text-gray-600 hover:text-gold-700 transition-colors uppercase">Mengapa Kami</a>
+            <a href="#testi"     class="nav-link font-body text-sm tracking-wide text-gray-600 hover:text-gold-700 transition-colors uppercase">Testimoni</a>
+            <!-- CTA button di navbar -->
+            <a href="#contact" class="px-5 py-2.5 text-sm font-body font-medium bg-gold-600 text-white rounded-full hover:bg-gold-700 transition-all shadow hover:shadow-md tracking-wide">
+              Hubungi Kami
+            </a>
           </div>
 
           <!-- Mobile Hamburger -->
-          <!-- Mobile Hamburger -->
           <button
             id="mobile-menu-btn"
-            class="md:hidden text-gold-700 focus:outline-none relative w-10 h-10 flex items-center justify-center transition-all duration-300"
+            class="md:hidden text-gold-700 focus:outline-none relative w-10 h-10 flex items-center justify-center"
             aria-label="Toggle Menu"
             aria-expanded="false"
           >
-            <div class="relative w-7 h-7">
-              <span
-                class="bar top absolute left-0 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out origin-top-left"
-              ></span>
-              <span
-                class="bar middle absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out"
-              ></span>
-              <span
-                class="bar bottom absolute left-0 bottom-0 w-full h-0.5 bg-current rounded-full transition-all duration-300 ease-in-out origin-bottom-left"
-              ></span>
+            <div class="relative w-6 h-5">
+              <span class="bar top absolute left-0 top-0 w-full h-0.5 bg-current rounded-full origin-top-left"></span>
+              <span class="bar middle absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-current rounded-full"></span>
+              <span class="bar bottom absolute left-0 bottom-0 w-full h-0.5 bg-current rounded-full origin-bottom-left"></span>
             </div>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Dropdown Menu -->
-      <!-- Mobile Dropdown Menu -->
-      <div
-        id="mobile-menu"
-        class="hidden md:hidden bg-white border-t border-gold-200/30"
-      >
-        <div class="px-6 py-6 space-y-5 text-base font-medium">
-          <a
-            href="index.html#home"
-            class="block py-2 font-serif text-lg text-gray-700 hover:text-gold-600 transition-colors"
-            >Beranda</a
-          >
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white/98 border-t border-gold-100/60">
+        <div class="px-6 py-6 space-y-1">
+          <a href="#home"      class="block py-3 font-body text-base text-gray-700 hover:text-gold-700 border-b border-gold-50 transition-colors">Beranda</a>
 
-          <!-- Layanan dengan expandable submenu di mobile -->
-          <div class="space-y-2">
-            <button
-              id="mobile-layanan-btn"
-              class="w-full flex justify-between items-center py-2 font-serif text-lg text-gray-700 hover:text-gold-600 transition-colors focus:outline-none"
-            >
+          <!-- Layanan accordion -->
+          <div>
+            <button id="mobile-layanan-btn" class="w-full flex justify-between items-center py-3 font-body text-base text-gray-700 hover:text-gold-700 transition-colors focus:outline-none border-b border-gold-50">
               <span>Layanan</span>
-              <svg
-                id="mobile-layanan-icon"
-                class="w-5 h-5 transition-transform duration-300"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-              >
-                <path d="M19 9l-7 7-7-7" />
-              </svg>
+              <svg id="mobile-layanan-icon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
             </button>
-            <div
-              id="mobile-layanan-submenu"
-              class="hidden pl-6 space-y-3 text-sm"
-            >
-              <a
-                href="services.html#bridal"
-                class="block py-1 text-gray-600 font-serif hover:text-gold-600 transition-colors"
-                >Bridal Makeup</a
-              >
-              <a
-                href="services.html#party"
-                class="block py-1 text-gray-600 font-serif hover:text-gold-600 transition-colors"
-                >Party & Event</a
-              >
-              <a
-                href="services.html#atelier"
-                class="block py-1 text-gray-600 font-serif hover:text-gold-600 transition-colors"
-                >Atelier & Kelas</a
-              >
+            <div id="mobile-layanan-submenu" class="hidden pl-5 py-2 space-y-2 bg-gold-50/60 rounded-xl mt-1">
+              <a href="services.html#bridal"  class="block py-2 text-sm font-body text-gray-600 hover:text-gold-700 transition-colors">✦ Bridal Makeup</a>
+              <a href="services.html#party"   class="block py-2 text-sm font-body text-gray-600 hover:text-gold-700 transition-colors">✦ Party & Event</a>
+              <a href="services.html#atelier" class="block py-2 text-sm font-body text-gray-600 hover:text-gold-700 transition-colors">✦ Atelier & Kelas</a>
             </div>
           </div>
 
-          <a
-            href="portfolio.html"
-            class="block py-2 text-gray-700 font-serif text-lg hover:text-gold-600 transition-colors"
-            >Portofolio</a
-          >
-          <a
-            href="index.html#why-us"
-            class="block py-2 text-gray-700 font-serif text-lg hover:text-gold-600 transition-colors"
-            >Mengapa Kami</a
-          >
-          <a
-            href="index.html#testi"
-            class="block py-2 text-gray-700 font-serif text-lg hover:text-gold-600 transition-colors"
-            >Testimoni</a
-          >
-          <a
-            href="index.html#contact"
-            class="block py-2 text-gray-700 font-serif text-lg hover:text-gold-600 transition-colors"
-            >Hubungi</a
-          >
+          <a href="#portfolio" class="block py-3 font-body text-base text-gray-700 hover:text-gold-700 border-b border-gold-50 transition-colors">Portofolio</a>
+          <a href="#why-us"    class="block py-3 font-body text-base text-gray-700 hover:text-gold-700 border-b border-gold-50 transition-colors">Mengapa Kami</a>
+          <a href="#testi"     class="block py-3 font-body text-base text-gray-700 hover:text-gold-700 border-b border-gold-50 transition-colors">Testimoni</a>
+          <a href="#contact"   class="block py-3 font-body text-base text-gray-700 hover:text-gold-700 transition-colors">Hubungi Kami</a>
+          <div class="pt-4">
+            <a href="#" onclick="openBookingModal(); return false;" class="block text-center py-3 px-6 bg-gold-600 text-white rounded-full font-body text-sm font-medium hover:bg-gold-700 transition-all shadow">
+              Booking Sekarang
+            </a>
+          </div>
         </div>
       </div>
     </nav>
+    <!-- /NAVBAR -->
 
-    <!-- <div class="h-36 md:h-20"></div> -->
 
-    <!-- Hero -->
-    <section
-      id="home"
-      class="min-h-screen flex items-center pt-28 pb-16 md:pt-28 relative overflow-hidden bg-gradient-to-br from-gold-50 via-white to-gold-50 md:bg-gradient-to-br md:from-gold-50 md:via-white md:to-gold-50"
-    >
-      <!-- Background image + overlay HANYA di mobile (sm ke bawah) -->
+    <!-- =================== HERO =================== -->
+    <!--
+      Gambar hero:
+        Mobile: ./assets/bg-foto-atas.png (full bleed)
+        Desktop: ./assets/bg-foto-atas.png (kolom kanan) — ganti dengan foto asli kalau perlu
+    -->
+    <section id="home" class="min-h-screen flex items-center pt-20 pb-16 md:pt-24 relative overflow-hidden">
+
+      <!-- Desktop background: warm cream mesh -->
+      <div class="absolute inset-0 hidden md:block bg-gradient-to-br from-gold-50 via-white to-[#f9f0d8]"></div>
+      <!-- Decorative circle blurs (desktop) -->
+      <div class="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-gold-200/30 blur-3xl hidden md:block pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-gold-100/40 blur-3xl hidden md:block pointer-events-none"></div>
+
+      <!-- Mobile full-bleed bg image -->
       <div class="absolute inset-0 md:hidden">
-        <div
-          class="absolute inset-0 bg-cover bg-center"
-          style="background-image: url(&quot;./assets/bg-foto-atas.png&quot;)"
-        ></div>
-        <!-- Overlay gelap untuk mobile agar teks readable -->
-        <div
-          class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/50"
-        ></div>
+        <div class="absolute inset-0 bg-cover bg-center bg-[url('./assets/bg-foto-atas.png')]"></div><!-- ganti dengan foto asli kalau perlu -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/60"></div>
       </div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
-        <div class="grid md:grid-cols-2 gap-10 items-center">
-          <!-- Kolom teks: selalu ada -->
-          <div class="space-y-8 text-center md:text-left">
-            <h1
-              class="text-5xl sm:text-6xl md:text-7xl font-serif font-bold leading-tight text-white md:text-gray-900 drop-shadow-lg md:drop-shadow-none animate-fade-in"
-            >
-              Aurum Maison
+      <div class="noise-overlay"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
+        <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+          <!-- Text column -->
+          <div class="space-y-7 text-center md:text-left">
+            <!-- ornament label -->
+            <div class="ornament md:text-gold-600 text-gold-300 justify-center md:justify-start opacity-0 animate-fade-in" style="animation-delay:0.1s; animation-fill-mode:forwards">
+              MUA & Atelier 
+            </div>
+
+            <h1 class="opacity-0 animate-fade-in" style="animation-delay:0.25s; animation-fill-mode:forwards">
+              <span class="block font-serif font-semibold leading-none tracking-tight text-white md:text-gray-900"
+                    style="font-family:'Cormorant Garamond',serif; font-size: clamp(3.25rem, 8vw, 6rem);">
+                Aurum
+              </span>
+              <span class="block font-serif italic font-light leading-none tracking-tight text-gold-300 md:text-gold-600"
+                    style="font-family:'Cormorant Garamond',serif; font-size: clamp(3.25rem, 8vw, 6rem);">
+                Maison
+              </span>
             </h1>
-            <p
-              class="text-xl sm:text-2xl md:text-3xl text-gold-200 md:text-gold-700 font-light tracking-wide drop-shadow-md md:drop-shadow-none"
-            >
-              Flawless . Elegant . Timeless
+
+            <!-- Tagline with decorators -->
+            <p class="text-base sm:text-lg font-body tracking-[0.22em] text-gold-200 md:text-gold-600 uppercase font-light opacity-0 animate-fade-in" style="animation-delay:0.45s; animation-fill-mode:forwards">
+              Flawless &nbsp;·&nbsp; Elegant &nbsp;·&nbsp; Timeless
             </p>
-            <p
-              class="text-lg sm:text-xl text-gray-200 md:text-gray-700 max-w-xl leading-relaxed mx-auto md:mx-0 drop-shadow-md md:drop-shadow-none"
-            >
-              Sentuhan makeup untuk momen terindah mu. Makeup artist & Atelier
-              mengutamakan detail dan personal face harmoni
+
+            <p class="font-body text-base sm:text-lg text-gray-200 md:text-gray-500 max-w-md leading-relaxed mx-auto md:mx-0 opacity-0 animate-fade-in" style="animation-delay:0.6s; animation-fill-mode:forwards">
+              <!-- Deskripsi singkat — bisa diubah di sini -->
+              Makeup artist &amp; atelier yang mengutamakan detail, personal face harmony, dan sentuhan mewah untuk momen pernikahan serta acara spesial.
             </p>
-            <div
-              class="flex flex-wrap gap-5 pt-4 justify-center md:justify-start"
-            >
-              <a
-                href="#contact"
-                class="px-8 py-4 bg-gold-600 text-white rounded-full text-lg font-medium hover:bg-gold-700 transition shadow-lg gold-shine"
-              >
-                Booking Sekarang
+
+            <div class="flex flex-wrap gap-4 pt-2 justify-center md:justify-start opacity-0 animate-fade-in" style="animation-delay:0.78s; animation-fill-mode:forwards">
+              <!-- Primary CTA -->
+              <a href="#" onclick="openBookingModal(); return false;"
+                 class="relative overflow-hidden px-8 py-4 bg-gold-600 text-white rounded-full font-body text-sm font-medium tracking-wide hover:bg-gold-700 transition-all shadow-lg hover:shadow-xl group">
+                <span class="relative z-10">Booking Sekarang</span>
+                <span class="gold-shine absolute inset-0 z-0"></span>
               </a>
-              <a
-                href="#portfolio"
-                class="px-8 py-4 border-2 border-gold-300 md:border-gold-600 text-white md:text-gold-700 rounded-full text-lg font-medium hover:bg-gold-50/20 md:hover:bg-gold-50 transition"
-              >
-                Lihat Karya →
+              <!-- Secondary CTA -->
+              <a href="#portfolio"
+                 class="px-8 py-4 border border-white/50 md:border-gold-400 text-white md:text-gold-700 rounded-full font-body text-sm font-medium tracking-wide hover:bg-white/10 md:hover:bg-gold-50 transition-all">
+                Lihat Karya &rarr;
               </a>
             </div>
           </div>
 
-          <!-- Foto kanan: hanya muncul di desktop -->
-          <div
-            class="relative hidden md:block animate-fade-in"
-            style="animation-delay: 0.4s"
-          >
-            <div
-              class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border border-gold-300/50 bg-white"
-            >
-              <img
-                src="./assets/bg-foto-atas.png"
-                alt="Bridal Makeup"
-                class="w-full h-full object-cover"
-              />
+          <!-- Image column (desktop only) -->
+          <div class="hidden md:block relative opacity-0 animate-fade-in" style="animation-delay:0.5s; animation-fill-mode:forwards">
+            <!-- Thin decorative frame behind image -->
+            <div class="absolute inset-4 border border-gold-300/40 rounded-3xl pointer-events-none z-20"></div>
+            <!-- Gold glow -->
+            <div class="absolute -inset-6 bg-gold-400/10 rounded-3xl blur-2xl -z-10"></div>
+            <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border border-gold-300/30 bg-white">
+              <!-- ganti dengan foto asli kalau perlu -->
+              <img src="./assets/bg-foto-atas.png" alt="Bridal Makeup by Aurum Maison" class="w-full h-full object-cover" />
             </div>
-            <div
-              class="absolute -inset-4 bg-gold-500/10 rounded-3xl blur-2xl -z-10"
-            ></div>
+            <!-- Floating badge -->
+            <div class="absolute -bottom-4 -left-6 bg-white rounded-2xl shadow-xl px-5 py-4 border border-gold-100 z-30">
+              <p class="font-body text-xs text-gray-400 uppercase tracking-widest mb-0.5">Trusted by</p>
+              <p class="font-serif text-gold-700 text-lg font-semibold" style="font-family:'Cormorant Garamond',serif">500+ Brides</p>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
+    <!-- /HERO -->
 
-    <!-- Services -->
-    <section id="services" class="py-20 md:py-32 bg-white">
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-12 md:mb-16">
-          <h2 class="text-4xl md:text-5xl font-serif font-medium text-gray-900">
+
+    <!-- =================== SERVICES =================== -->
+    <section id="services" class="py-24 md:py-36 bg-white relative overflow-hidden">
+      <!-- subtle texture lines -->
+      <div class="absolute inset-0 pointer-events-none opacity-[0.025]"
+           style="background-image: repeating-linear-gradient(0deg, transparent, transparent 79px, #b88912 79px, #b88912 80px);"></div>
+
+      <div class="relative max-w-6xl mx-auto px-6 lg:px-10">
+
+        <!-- Section header -->
+        <div class="text-center mb-16 md:mb-20 reveal">
+          <div class="ornament justify-center mb-4">Apa yang Kami Tawarkan</div>
+          <h2 class="font-serif font-semibold text-gray-900 leading-tight"
+              style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.25rem,5vw,3.5rem)">
             Layanan Kami
           </h2>
-          <div class="w-16 h-1 bg-gold-500 mx-auto mt-6 rounded-full"></div>
+          <div class="section-rule"></div>
         </div>
+
+        <!-- Cards grid -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div
-            class="group bg-white border border-gold-100 hover:border-gold-400 transition-all duration-300 rounded-2xl p-8 shadow hover:shadow-xl hover:-translate-y-1"
-          >
-            <div class="text-gold-600 text-5xl mb-6">✦</div>
-            <h3 class="text-2xl md:text-3xl font-serif mb-4">Bridal Makeup</h3>
-            <p class="text-gray-600 leading-relaxed">
-              Natural glow hingga full glam luxurious – sesuai tema pernikahan
-              impianmu.
+
+          <!-- Card 1: Bridal Makeup — teks & ikon bisa diubah di sini -->
+          <div class="service-card relative group bg-white border border-gold-100 hover:border-gold-300 transition-all duration-400 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1.5 overflow-hidden reveal" style="transition-delay:0.1s">
+            <div class="w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-7 group-hover:bg-gold-100 transition-colors">
+              <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 1.5-4 3-4 6a4 4 0 008 0c0-3-2.5-4.5-4-6z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-medium text-gray-900 mb-3" style="font-family:'Cormorant Garamond',serif">Bridal Makeup</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">
+              Natural glow hingga full glam luxurious — disesuaikan dengan tema pernikahan impianmu dan karakter wajahmu secara personal.
             </p>
+            <a href="services.html#bridal" class="inline-flex items-center gap-1.5 mt-6 text-xs font-body font-medium text-gold-600 hover:text-gold-800 tracking-widest uppercase transition-colors">
+              Selengkapnya <span>&rarr;</span>
+            </a>
           </div>
-          <div
-            class="group bg-white border border-gold-100 hover:border-gold-400 transition-all duration-300 rounded-2xl p-8 shadow hover:shadow-xl hover:-translate-y-1"
-          >
-            <div class="text-gold-600 text-5xl mb-6">✦</div>
-            <h3 class="text-2xl md:text-3xl font-serif mb-4">Party & Event</h3>
-            <p class="text-gray-600 leading-relaxed">
-              Look elegan untuk engagement, wisuda, photoshoot, gala, dan acara
-              spesial.
+
+          <!-- Card 2: Party & Event -->
+          <div class="service-card relative group bg-white border border-gold-100 hover:border-gold-300 transition-all duration-400 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1.5 overflow-hidden reveal" style="transition-delay:0.2s">
+            <div class="w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-7 group-hover:bg-gold-100 transition-colors">
+              <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-medium text-gray-900 mb-3" style="font-family:'Cormorant Garamond',serif">Party & Event</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">
+              Look elegan untuk engagement, wisuda, photoshoot, gala, dan semua acara spesial yang layak dirayakan dengan penampilan terbaik.
             </p>
+            <a href="services.html#party" class="inline-flex items-center gap-1.5 mt-6 text-xs font-body font-medium text-gold-600 hover:text-gold-800 tracking-widest uppercase transition-colors">
+              Selengkapnya <span>&rarr;</span>
+            </a>
           </div>
-          <div
-            class="group bg-white border border-gold-100 hover:border-gold-400 transition-all duration-300 rounded-2xl p-8 shadow hover:shadow-xl hover:-translate-y-1"
-          >
-            <div class="text-gold-600 text-5xl mb-6">✦</div>
-            <h3 class="text-2xl md:text-3xl font-serif mb-4">
-              Atelier & Kelas
-            </h3>
-            <p class="text-gray-600 leading-relaxed">
-              Private training, workshop makeup pengantin, konsultasi personal
-              style.
+
+          <!-- Card 3: Atelier & Kelas -->
+          <div class="service-card relative group bg-white border border-gold-100 hover:border-gold-300 transition-all duration-400 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1.5 overflow-hidden reveal" style="transition-delay:0.3s">
+            <div class="w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-7 group-hover:bg-gold-100 transition-colors">
+              <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-medium text-gray-900 mb-3" style="font-family:'Cormorant Garamond',serif">Atelier & Kelas</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">
+              Private training, workshop makeup pengantin, dan konsultasi personal style dalam suasana yang tenang, intim, dan mewah.
             </p>
+            <a href="services.html#atelier" class="inline-flex items-center gap-1.5 mt-6 text-xs font-body font-medium text-gold-600 hover:text-gold-800 tracking-widest uppercase transition-colors">
+              Selengkapnya <span>&rarr;</span>
+            </a>
           </div>
+
         </div>
-        <div class="text-center mt-10">
-          <a
-            href="services.html"
-            class="inline-block bg-gold-600 hover:bg-gold-700 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
-          >
-            Lihat Semua Layanan
+
+        <div class="text-center mt-14 reveal">
+          <a href="services.html"
+             class="inline-flex items-center gap-2 px-8 py-4 bg-gold-600 hover:bg-gold-700 text-white font-body text-sm font-medium tracking-wide rounded-full transition-all shadow-lg hover:shadow-xl">
+            Lihat Semua Layanan &rarr;
           </a>
         </div>
       </div>
     </section>
+    <!-- /SERVICES -->
 
-    <!-- Portfolio -->
-    <section id="portfolio" class="py-20 bg-gold-50">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-12 md:mb-16">
-          <h2 class="text-4xl md:text-5xl font-serif font-medium text-gray-900">
+
+    <!-- =================== PORTFOLIO =================== -->
+    <!--
+      Foto portfolio: ./assets/porto1.jpeg … porto10.jpeg — ganti dengan foto asli kalau perlu
+      Caption bisa diubah di dalam setiap .slide-caption div
+    -->
+    <section id="portfolio" class="py-24 md:py-36 bg-gold-50 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-300 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-300 to-transparent"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+        <!-- Header -->
+        <div class="text-center mb-14 md:mb-18 reveal">
+          <div class="ornament justify-center mb-4">Karya Terpilih</div>
+          <h2 class="font-serif font-semibold text-gray-900"
+              style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.25rem,5vw,3.5rem)">
             Portofolio Kami
           </h2>
-          <p class="text-lg md:text-xl text-gray-600 mt-4">
-            Momen-momen indah yang telah kami sentuh dengan emas
-          </p>
-          <div class="w-16 h-1 bg-gold-500 mx-auto mt-6 rounded-full"></div>
+          <p class="font-body text-sm md:text-base text-gray-500 mt-3">Momen-momen indah yang telah kami sentuh dengan emas</p>
+          <div class="section-rule"></div>
         </div>
 
-        <div class="swiper portfolio-swiper animate-fade-in group relative">
+        <!-- Swiper -->
+        <div class="swiper portfolio-swiper group relative">
           <div class="swiper-wrapper">
-            <!-- Slide 1 -->
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto1.jpeg"
-                alt="Bridal Gold Set 1"
-                class="w-full aspect-[4/5] object-cover"
-              />
+
+            <!-- Slide 1–10: ganti src dengan foto asli kalau perlu -->
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto1.jpeg" alt="Bridal Gold Look 1" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Bridal Gold Look</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Full Glam · Wedding 2025</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto2.jpeg"
-                alt="Bridal Gold Set 2"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto2.jpeg" alt="Bridal Gold Look 2" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Natural Glow</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Soft Glam · Engagement</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto3.jpeg"
-                alt="Bridal Gold Set 3"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto3.jpeg" alt="Bridal Gold Look 3" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Timeless Elegance</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Bridal · Tangerang</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto4.jpeg"
-                alt="Bridal Gold Set 4"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto4.jpeg" alt="Bridal Gold Look 4" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Glam Couture</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Gala · Jakarta</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto5.jpeg"
-                alt="Bridal Gold Set 5"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto5.jpeg" alt="Bridal Gold Look 5" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Luminous Skin</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Photoshoot · 2025</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto6.jpeg"
-                alt="Bridal Gold Set 6"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto6.jpeg" alt="Bridal Gold Look 6" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Avant-Garde</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Bridal · Full Glam</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto7.jpeg"
-                alt="Bridal Gold Set 7"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto7.jpeg" alt="Bridal Gold Look 7" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Dewy Glam</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Engagement · 2025</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto8.jpeg"
-                alt="Bridal Gold Set 8"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto8.jpeg" alt="Bridal Gold Look 8" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Ethereal Look</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Wedding · Tangerang</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto9.jpeg"
-                alt="Bridal Gold Set 9"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto9.jpeg" alt="Bridal Gold Look 9" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Bold Couture</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Gala Night · Jakarta</p>
+              </div>
             </div>
-            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src="./assets/porto10.jpeg"
-                alt="Bridal Gold Set 10"
-                class="w-full aspect-[4/5] object-cover"
-              />
+            <div class="swiper-slide rounded-2xl overflow-hidden shadow-lg relative">
+              <img src="./assets/porto10.jpeg" alt="Bridal Gold Look 10" class="w-full aspect-[4/5] object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="slide-caption rounded-b-2xl">
+                <p class="font-serif text-base font-medium" style="font-family:'Cormorant Garamond',serif">Soft Romance</p>
+                <p class="font-body text-xs text-white/70 mt-0.5">Wisuda · 2025</p>
+              </div>
             </div>
+
           </div>
-          <div
-            class="swiper-button-next text-gold-600 after:!leading-none"
-          ></div>
-          <div
-            class="swiper-button-prev text-gold-600 after:!leading-none"
-          ></div>
-          <div
-            class="swiper-pagination mt-6 [--swiper-pagination-color:theme(colors.gold.600)] [--swiper-pagination-bullet-inactive-color:#d4af37]"
-          ></div>
+
+          <div class="swiper-button-next text-sm"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination mt-6"></div>
         </div>
 
-        <!-- <div class="text-center mt-12">
-          <a
-            href="https://instagram.com/aurummaison_"
-            target="_blank"
-            class="inline-flex items-center px-10 py-5 bg-gold-600 text-white rounded-full text-sm md:text-xl font-medium hover:bg-gold-700 transition"
-          >
-            Lihat Selengkapnya di Instagram →
+        <div class="text-center mt-14 reveal">
+          <a href="portfolio.html"
+             class="inline-flex items-center gap-2 px-10 py-4 bg-gold-600 text-white rounded-full font-body text-sm font-medium hover:bg-gold-700 transition-all shadow-lg hover:shadow-xl tracking-wide">
+            Lihat Detail Portofolio &rarr;
           </a>
-        </div> -->
-        <div class="text-center mt-12">
-          <a
-            href="portfolio.html"
-            class="inline-flex items-center px-10 py-5 bg-gold-600 text-white rounded-full text-sm md:text-xl font-medium hover:bg-gold-700 transition"
-          >
-            Lihat Detail Portofolio →
-          </a>
+        </div>
+
+      </div>
+    </section>
+    <!-- /PORTFOLIO -->
+
+
+    <!-- =================== WHY US =================== -->
+    <section id="why-us" class="py-24 md:py-36 bg-white relative overflow-hidden">
+      <!-- Decorative quote mark -->
+      <div class="absolute top-12 left-1/2 -translate-x-1/2 font-serif text-[14rem] text-gold-100/60 leading-none select-none pointer-events-none hidden md:block"
+           style="font-family:'Cormorant Garamond',serif">&ldquo;</div>
+
+      <div class="relative max-w-6xl mx-auto px-6 lg:px-10 text-center">
+        <div class="reveal">
+          <div class="ornament justify-center mb-4">Keunggulan Kami</div>
+          <h2 class="font-serif font-semibold text-gray-900"
+              style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,5vw,3.25rem)">
+            Mengapa Memilih Aurum Maison?
+          </h2>
+          <div class="section-rule mb-16"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10 md:gap-12">
+
+          <!-- 01 -->
+          <div class="relative p-8 md:p-10 reveal" style="transition-delay:0.1s">
+            <div class="why-num">01</div>
+            <div class="w-10 h-px bg-gold-300 mx-auto my-5"></div>
+            <h3 class="font-serif text-xl font-medium text-gray-900 mb-3" style="font-family:'Cormorant Garamond',serif">Detail Maksimal</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">
+              Setiap sentuhan dirancang khusus untuk wajah dan tema acaramu — karena tidak ada dua wajah yang sama.
+            </p>
+          </div>
+
+          <!-- 02 — with decorative vertical dividers -->
+          <div class="relative p-8 md:p-10 md:border-x border-gold-100 reveal" style="transition-delay:0.2s">
+            <div class="why-num">02</div>
+            <div class="w-10 h-px bg-gold-300 mx-auto my-5"></div>
+            <h3 class="font-serif text-xl font-medium text-gray-900 mb-3" style="font-family:'Cormorant Garamond',serif">Produk Premium</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">
+              Hanya menggunakan brand high-end terpilih untuk hasil yang tahan lama, glowing, dan terasa nyaman sepanjang hari.
+            </p>
+          </div>
+
+          <!-- 03 -->
+          <div class="relative p-8 md:p-10 reveal" style="transition-delay:0.3s">
+            <div class="why-num">03</div>
+            <div class="w-10 h-px bg-gold-300 mx-auto my-5"></div>
+            <h3 class="font-serif text-xl font-medium text-gray-900 mb-3" style="font-family:'Cormorant Garamond',serif">Pengalaman Mewah</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">
+              Private setup, musik relaksasi, aromaterapi, dan konsultasi pre-makeup yang membuat kamu merasa istimewa sejak awal.
+            </p>
+          </div>
+
         </div>
       </div>
     </section>
+    <!-- /WHY US -->
 
-    <!-- Why Us -->
-    <section id="why-us" class="py-20 bg-white">
-      <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
-        <h2 class="text-4xl md:text-5xl font-serif mb-12">
-          Mengapa Memilih Aurum Maison?
-        </h2>
-        <div class="grid md:grid-cols-3 gap-10">
-          <div class="p-8">
-            <div class="text-6xl font-serif text-gold-600 mb-6">01</div>
-            <h3 class="text-2xl font-serif font-medium mb-4">
-              Detail Maksimal
-            </h3>
-            <p class="text-gray-600 font-serif">
-              Setiap sentuhan dirancang khusus untuk wajah dan tema acaramu.
-            </p>
-          </div>
-          <div class="p-8">
-            <div class="text-6xl text-gold-600 font-serif mb-6">02</div>
-            <h3 class="text-2xl font-serif font-medium mb-4">Produk Premium</h3>
-            <p class="text-gray-600 font-serif">
-              Hanya menggunakan brand high-end untuk hasil tahan lama & glowing.
-            </p>
-          </div>
-          <div class="p-8">
-            <div class="text-6xl text-gold-600 font-serif mb-6">03</div>
-            <h3 class="text-2xl font-serif font-medium mb-4">
-              Pengalaman Mewah
-            </h3>
-            <p class="text-gray-600 font-serif">
-              Private setup, musik relaksasi, dan konsultasi pre-makeup.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Testimoni -->
-    <section id="testi" class="py-20 bg-gold-50">
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-12 md:mb-16">
-          <h2 class="text-4xl md:text-5xl font-serif">Apa Kata Mereka</h2>
-          <div class="w-16 h-1 bg-gold-500 mx-auto mt-6 rounded-full"></div>
+    <!-- =================== TESTIMONI =================== -->
+    <section id="testi" class="py-24 md:py-36 relative overflow-hidden"
+             style="background: linear-gradient(160deg, #fdfaf3 0%, #f9f0d8 50%, #fdfaf3 100%)">
+      <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-300 to-transparent"></div>
+
+      <div class="max-w-6xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-14 reveal">
+          <div class="ornament justify-center mb-4">Suara Klien Kami</div>
+          <h2 class="font-serif font-semibold text-gray-900"
+              style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,5vw,3.25rem)">
+            Apa Kata Mereka
+          </h2>
+          <div class="section-rule"></div>
         </div>
+
         <div class="grid md:grid-cols-3 gap-8">
-          <div class="bg-white p-8 rounded-2xl shadow border border-gold-100">
-            <p class="text-gray-700 italic mb-6">
-              "Makeup-nya flawless banget, tahan seharian tanpa touch up!"
+
+          <!-- Testimoni 1 — teks bisa diubah di sini -->
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-gold-100/80 hover:shadow-lg hover:border-gold-200 transition-all duration-300 reveal" style="transition-delay:0.1s">
+            <div class="stars text-sm mb-4">★★★★★</div>
+            <p class="font-body text-sm text-gray-600 leading-relaxed italic mb-6">
+              "Makeup-nya flawless banget, tahan seharian tanpa touch up! Aurum Maison benar-benar mengerti wajahku."
             </p>
-            <p class="font-medium">Rina – Pengantin 2025</p>
+            <div class="flex items-center gap-3 border-t border-gold-50 pt-5">
+              <div class="w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center text-gold-600 font-serif font-semibold text-lg" style="font-family:'Cormorant Garamond',serif">R</div>
+              <div>
+                <p class="font-body text-sm font-semibold text-gray-800">Rina</p>
+                <p class="font-body text-xs text-gray-400">Pengantin · 2025</p>
+              </div>
+            </div>
           </div>
-          <div class="bg-white p-8 rounded-2xl shadow border border-gold-100">
-            <p class="text-gray-700 italic mb-6">
-              "Tim super ramah, hasilnya bikin aku percaya diri maksimal."
+
+          <!-- Testimoni 2 -->
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-gold-100/80 hover:shadow-lg hover:border-gold-200 transition-all duration-300 reveal" style="transition-delay:0.2s">
+            <div class="stars text-sm mb-4">★★★★★</div>
+            <p class="font-body text-sm text-gray-600 leading-relaxed italic mb-6">
+              "Tim super ramah, hasilnya bikin aku percaya diri maksimal. Semua tamu kompak bilang makeup-ku cantik sekali."
             </p>
-            <p class="font-medium">Sari – Event Organizer</p>
+            <div class="flex items-center gap-3 border-t border-gold-50 pt-5">
+              <div class="w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center text-gold-600 font-serif font-semibold text-lg" style="font-family:'Cormorant Garamond',serif">S</div>
+              <div>
+                <p class="font-body text-sm font-semibold text-gray-800">Sari</p>
+                <p class="font-body text-xs text-gray-400">Event Organizer</p>
+              </div>
+            </div>
           </div>
-          <div class="bg-white p-8 rounded-2xl shadow border border-gold-100">
-            <p class="text-gray-700 italic mb-6">
-              "Atelier-nya nyaman banget, rasanya seperti di spa mewah."
+
+          <!-- Testimoni 3 -->
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-gold-100/80 hover:shadow-lg hover:border-gold-200 transition-all duration-300 reveal" style="transition-delay:0.3s">
+            <div class="stars text-sm mb-4">★★★★★</div>
+            <p class="font-body text-sm text-gray-600 leading-relaxed italic mb-6">
+              "Atelier-nya nyaman banget, rasanya seperti di spa mewah. Ilmu yang didapat langsung bisa dipraktikkan!"
             </p>
-            <p class="font-medium">Laras – Client Workshop</p>
+            <div class="flex items-center gap-3 border-t border-gold-50 pt-5">
+              <div class="w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center text-gold-600 font-serif font-semibold text-lg" style="font-family:'Cormorant Garamond',serif">L</div>
+              <div>
+                <p class="font-body text-sm font-semibold text-gray-800">Laras</p>
+                <p class="font-body text-xs text-gray-400">Workshop Client</p>
+              </div>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
+    <!-- /TESTIMONI -->
 
-    <!-- CTA -->
-    <section
-      id="contact"
-      class="py-24 md:py-32 bg-gradient-to-br from-gold-800 to-gold-900 text-white"
-    >
-      <div class="max-w-5xl mx-auto px-6 text-center">
-        <h2 class="text-4xl md:text-5xl font-serif mb-8">
+
+    <!-- =================== CTA / CONTACT =================== -->
+    <!--
+      Link tombol: ganti href WhatsApp / Instagram di sini
+      wa.me/<nomor> — ganti 628xxx dengan nomor WA bisnis
+    -->
+    <section id="contact" class="py-28 md:py-40 relative overflow-hidden">
+      <!-- Rich gold gradient background -->
+      <div class="absolute inset-0 bg-gradient-to-br from-gold-800 via-gold-700 to-gold-900"></div>
+      <!-- Overlay texture -->
+      <div class="absolute inset-0 opacity-[0.06]"
+           style="background-image:url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")"></div>
+
+      <!-- Glow orbs -->
+      <div class="absolute top-1/3 left-1/4 w-72 h-72 bg-gold-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gold-300/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        <div class="ornament justify-center text-gold-300 mb-5">Mulai Perjalananmu</div>
+        <h2 class="font-serif font-semibold text-white leading-tight mb-6"
+            style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,6vw,4rem)">
           Siap Jadi Versi Terindah?
         </h2>
-        <p class="text-xl md:text-2xl mb-10 opacity-90">
-          Mari ciptakan momen berharga bersama Aurum Maison
+        <p class="font-body text-base md:text-lg text-white/80 mb-12 max-w-xl mx-auto leading-relaxed">
+          <!-- Deskripsi CTA — bisa diubah di sini -->
+          Mari ciptakan momen berharga bersama Aurum Maison. Konsultasi gratis, no pressure.
         </p>
-        <a
-          href="https://www.instagram.com/aurummaison_/"
-          target="_blank"
-          class="inline-flex items-center px-10 py-5 bg-white text-gold-800 rounded-full text-xl font-medium hover:bg-gold-50 transition shadow-2xl"
-        >
-          Hubungi Kami Sekarang →
-        </a>
+
+        <div class="flex flex-wrap gap-5 justify-center">
+          <!-- WhatsApp CTA — ganti nomor WA di href -->
+          <a href="https://wa.me/628xxxxxxxxxx"
+             target="_blank"
+             class="inline-flex items-center gap-3 px-9 py-4 bg-white text-gold-800 rounded-full font-body text-sm font-semibold tracking-wide hover:bg-gold-50 transition-all shadow-2xl hover:shadow-[0_8px_40px_rgba(255,255,255,0.25)]">
+            <svg class="w-5 h-5 text-[#25d366]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Chat WhatsApp
+          </a>
+          <!-- Instagram CTA — ganti link Instagram di href -->
+          <a href="https://www.instagram.com/aurummaison_/"
+             target="_blank"
+             class="inline-flex items-center gap-3 px-9 py-4 border border-white/40 text-white rounded-full font-body text-sm font-semibold tracking-wide hover:bg-white/10 transition-all">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+            Instagram Kami
+          </a>
+        </div>
       </div>
     </section>
+    <!-- /CTA -->
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-300 py-16">
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="bg-[#18130a] text-gray-400 py-16 md:py-20">
       <div class="max-w-6xl mx-auto px-6 text-center">
-        <div class="text-4xl font-serif text-gold-500 mb-6">Aurum Maison</div>
-        <p class="mb-4 text-lg">MUA & Atelier Wedding • Tangerang • Jakarta</p>
-        <p class="text-sm opacity-70 mt-8">
-          © 2026 Aurum Maison. All rights reserved.
-        </p>
+
+        <!-- Brand name -->
+        <div class="font-serif text-3xl md:text-4xl text-gold-500 mb-2" style="font-family:'Cormorant Garamond',serif">
+          Aurum Maison
+        </div>
+        <p class="font-body text-xs tracking-[0.22em] text-gold-600/70 uppercase mb-8">Flawless · Elegant · Timeless</p>
+
+        <!-- Divider -->
+        <div class="flex items-center justify-center gap-3 mb-8">
+          <div class="w-16 h-px bg-gold-800"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-gold-700"></div>
+          <div class="w-16 h-px bg-gold-800"></div>
+        </div>
+
+        <!-- Info -->
+        <p class="font-body text-sm mb-2">MUA & Atelier Wedding</p>
+        <!-- Lokasi — bisa diubah di sini -->
+        <p class="font-body text-sm">Tangerang &bull; Jakarta</p>
+
+        <!-- Social links -->
+        <div class="flex items-center justify-center gap-6 mt-8 mb-10">
+          <!-- Instagram — ganti link -->
+          <a href="https://www.instagram.com/aurummaison_/" target="_blank"
+             class="w-9 h-9 rounded-full border border-gold-800 flex items-center justify-center text-gold-600 hover:border-gold-500 hover:text-gold-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <!-- WhatsApp — ganti nomor -->
+          <a href="https://wa.me/628xxxxxxxxxx" target="_blank"
+             class="w-9 h-9 rounded-full border border-gold-800 flex items-center justify-center text-gold-600 hover:border-gold-500 hover:text-gold-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+
+        <p class="font-body text-xs text-gray-600">&copy; 2026 Aurum Maison. All rights reserved.</p>
       </div>
     </footer>
+    <!-- /FOOTER -->
 
+
+    <!-- =================== FLOATING WA BUTTON =================== -->
+    <!-- Ganti nomor WA di href: wa.me/628xxxxxxxxxx -->
+    <a href="https://wa.me/6285903629847?text=Halo%20Aurum%20Maison%2C%20saya%20ingin%20konsultasi%20booking%20makeup."
+       target="_blank"
+       class="wa-float"
+       title="Chat WhatsApp">
+      <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+
+
+    <!-- =================== BOOKING MODAL =================== -->
+    <!--
+      Modal sederhana yang mengarah ke WhatsApp.
+      Tombol "Booking Sekarang" di Hero juga bisa diarahkan ke sini
+      dengan mengubah href="#" ke onclick="openBookingModal()"
+    -->
+    <div id="booking-modal"
+         class="fixed inset-0 z-[99] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 opacity-0 invisible pointer-events-none transition-all duration-300">
+      <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl">
+        <!-- Modal header -->
+        <div class="gold-gradient p-6 text-white text-center relative">
+          <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+          <p class="font-body text-xs tracking-widest uppercase mb-1 text-white/80">Aurum Maison</p>
+          <h3 class="font-serif text-2xl font-semibold" style="font-family:'Cormorant Garamond',serif">Booking Konsultasi</h3>
+        </div>
+        <!-- Modal body -->
+        <div class="p-7 space-y-4">
+          <p class="font-body text-sm text-gray-500 text-center leading-relaxed">
+            Pilih layanan yang kamu minati dan kami akan langsung membantu via WhatsApp.
+          </p>
+          <!-- Service buttons — ganti teks pesan WA kalau perlu -->
+          <a href="https://wa.me/6285903629847?text=Halo%20Aurum%20Maison%2C%20saya%20ingin%20booking%20Bridal%20Makeup."
+             target="_blank"
+             class="flex items-center justify-between w-full px-5 py-4 rounded-xl border border-gold-200 hover:border-gold-400 hover:bg-gold-50 transition-all group">
+            <span class="font-body text-sm font-medium text-gray-700 group-hover:text-gold-700">✦ Bridal Makeup</span>
+            <svg class="w-4 h-4 text-gold-400 group-hover:text-gold-600 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+          <a href="https://wa.me/6285903629847?text=Halo%20Aurum%20Maison%2C%20saya%20ingin%20booking%20Party%20%26%20Event."
+             target="_blank"
+             class="flex items-center justify-between w-full px-5 py-4 rounded-xl border border-gold-200 hover:border-gold-400 hover:bg-gold-50 transition-all group">
+            <span class="font-body text-sm font-medium text-gray-700 group-hover:text-gold-700">✦ Party & Event</span>
+            <svg class="w-4 h-4 text-gold-400 group-hover:text-gold-600 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+          <a href="https://wa.me/6285903629847?text=Halo%20Aurum%20Maison%2C%20saya%20ingin%20info%20Atelier%20%26%20Kelas."
+             target="_blank"
+             class="flex items-center justify-between w-full px-5 py-4 rounded-xl border border-gold-200 hover:border-gold-400 hover:bg-gold-50 transition-all group">
+            <span class="font-body text-sm font-medium text-gray-700 group-hover:text-gold-700">✦ Atelier & Kelas</span>
+            <svg class="w-4 h-4 text-gold-400 group-hover:text-gold-600 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+          <button onclick="closeBookingModal()" class="w-full mt-2 py-3 font-body text-xs text-gray-400 hover:text-gray-600 transition-colors tracking-widest uppercase">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- =================== JAVASCRIPT =================== -->
     <script>
-      // Smooth scroll
+      // ===== NAVBAR SCROLL SHADOW =====
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 30);
+      });
+
+      // ===== SMOOTH SCROLL (hanya untuk anchor internal) =====
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          document
-            .querySelector(this.getAttribute("href"))
-            .scrollIntoView({ behavior: "smooth" });
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+            // Tutup mobile menu jika terbuka
+            mobileMenu.classList.add("hidden");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+          }
         });
       });
 
-      // Swiper
+      // ===== MOBILE MENU HAMBURGER =====
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu    = document.getElementById("mobile-menu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isExpanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+        mobileMenuBtn.setAttribute("aria-expanded", String(!isExpanded));
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Tutup kalau klik di luar
+      document.addEventListener("click", (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          mobileMenu.classList.add("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      // ===== MOBILE LAYANAN ACCORDION =====
+      const layananBtn     = document.getElementById("mobile-layanan-btn");
+      const layananIcon    = document.getElementById("mobile-layanan-icon");
+      const layananSubmenu = document.getElementById("mobile-layanan-submenu");
+
+      layananBtn.addEventListener("click", () => {
+        layananSubmenu.classList.toggle("hidden");
+        layananIcon.classList.toggle("rotate-180");
+      });
+
+      // ===== SWIPER PORTFOLIO =====
       const swiper = new Swiper(".portfolio-swiper", {
         slidesPerView: 1,
-        spaceBetween: 24,
+        spaceBetween: 20,
         loop: true,
         breakpoints: {
-          640: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
+          640:  { slidesPerView: 2, spaceBetween: 20 },
+          1024: { slidesPerView: 3, spaceBetween: 24 },
         },
         navigation: {
           nextEl: ".swiper-button-next",
@@ -726,73 +1028,44 @@
           clickable: true,
         },
         autoplay: {
-          delay: 3000, // geser setiap 3 detik
-          disableOnInteraction: false, // kalau user swipe manual, auto swipe tetep lanjut setelahnya
-          pauseOnMouseEnter: true, // pause kalau hover mouse (opsional, bagus buat desktop)
-          reverseDirection: false, // arah geser ke kanan (default), ubah true kalau mau ke kiri
+          delay: 3200,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
         },
       });
 
-      // const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-      // const mobileMenu = document.getElementById("mobile-menu");
-
-      // mobileMenuBtn.addEventListener("click", () => {
-      //   const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-
-      //   // Toggle menu
-      //   mobileMenu.classList.toggle("hidden");
-
-      //   // Toggle button state
-      //   mobileMenuBtn.setAttribute("aria-expanded", !isOpen);
-      // });
-
-      // document.querySelectorAll("#mobile-menu a").forEach((link) => {
-      //   link.addEventListener("click", () => {
-      //     mobileMenu.classList.add("hidden");
-      //     mobileMenuBtn.setAttribute("aria-expanded", "false");
-      //   });
-      // });
-
-      // document.addEventListener("click", (e) => {
-      //   if (
-      //     !mobileMenu.contains(e.target) &&
-      //     !mobileMenuBtn.contains(e.target)
-      //   ) {
-      //     mobileMenu.classList.add("hidden");
-      //     mobileMenuBtn.setAttribute("aria-expanded", "false");
-      //   }
-      // });
-      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-
-      mobileMenuBtn.addEventListener("click", () => {
-        const isExpanded =
-          mobileMenuBtn.getAttribute("aria-expanded") === "true";
-        mobileMenuBtn.setAttribute("aria-expanded", !isExpanded);
-        mobileMenu.classList.toggle("hidden");
-
-        // Hamburger to X animation (kalau belum ada di halaman lain)
-        const bars = mobileMenuBtn.querySelectorAll(".bar");
-        bars.forEach((bar) => bar.classList.toggle("open")); // tambah class .open di CSS kalau mau animasi X
-      });
-
-      // Mobile Layanan accordion
-      const layananBtn = document.getElementById("mobile-layanan-btn");
-      const layananIcon = document.getElementById("mobile-layanan-icon");
-      const layananSubmenu = document.getElementById("mobile-layanan-submenu");
-
-      layananBtn.addEventListener("click", () => {
-        layananSubmenu.classList.toggle("hidden");
-        layananIcon.classList.toggle("rotate-180");
-      });
-
-      // Tutup mobile menu kalau klik link (opsional, biar UX lebih smooth)
-      document.querySelectorAll("#mobile-menu a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileMenu.classList.add("hidden");
-          mobileMenuBtn.setAttribute("aria-expanded", "false");
+      // ===== SCROLL REVEAL =====
+      const revealEls = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
         });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // ===== BOOKING MODAL =====
+      function openBookingModal() {
+        const modal = document.getElementById("booking-modal");
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeBookingModal() {
+        const modal = document.getElementById("booking-modal");
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      // Tutup modal kalau klik backdrop
+      document.getElementById("booking-modal").addEventListener("click", function (e) {
+        if (e.target === this) closeBookingModal();
+      });
+      // Tutup dengan Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeBookingModal();
       });
     </script>
+
   </body>
 </html>
